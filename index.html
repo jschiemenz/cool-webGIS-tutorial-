@@ -1,1 +1,43 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First WebGIS Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>My First Interactive WebGIS Map</h2>
+    <div id="map"></div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        // Initialize map (Graz, Austria)
+        var map = L.map('map').setView([47.0707, 15.4395], 13);
+
+        // Add OpenStreetMap layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Add a marker
+        var marker = L.marker([47.0707, 15.4395]).addTo(map);
+
+        // Add popup
+        marker.bindPopup("<b>Hello WebGIS!</b><br>Welcome to Graz.").openPopup();
+    </script>
+</body>
+</html>
+
