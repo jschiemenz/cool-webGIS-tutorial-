@@ -38,12 +38,33 @@
     import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs';
 
     const coordinates = document.getElementById('coordinates');
-    const map = new maplibregl.Map({
-        container: 'map',
-        style: 'https://demotiles.maplibre.org/style.json',
-        center: [0, 0],
-        zoom: 2
-    });
+    
+const map = new maplibregl.Map({
+    container: 'map',
+    style: {
+        version: 8,
+        sources: {
+            osm: {
+                type: 'raster',
+                tiles: [
+                    'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+                ],
+                tileSize: 256,
+                attribution: '© OpenStreetMap contributors'
+            }
+        },
+        layers: [
+            {
+                id: 'osm',
+                type: 'raster',
+                source: 'osm'
+            }
+        ]
+    },
+    center: [15.4395, 47.0707],
+    zoom: 14
+});
+
 
     const canvas = map.getCanvasContainer();
 
@@ -54,7 +75,7 @@
                 'type': 'Feature',
                 'geometry': {
                     'type': 'Point',
-                    'coordinates': [0, 0]
+                    'coordinates': [15.4386, 47.0708]
                 }
             }
         ]
@@ -79,7 +100,9 @@
         // finished being dragged to on the map.
         coordinates.style.display = 'block';
         coordinates.innerHTML =
-            `Longitude: ${coords.lng}<br />Latitude: ${coords.lat}`;
+            `<strong>My Graz location</strong><br>
+            Longitude: ${coords.lng.toFixed(5)}<br>
+            Latitude: ${coords.lat.toFixed(5)}`;
         canvas.style.cursor = '';
 
         // Unbind mouse/touch events
@@ -100,18 +123,18 @@
             'source': 'point',
             'paint': {
                 'circle-radius': 10,
-                'circle-color': '#3887be'
+                'circle-color': '#e63946'
             }
         });
 
         // When the cursor enters a feature in the point layer, prepare for dragging.
         map.on('mouseenter', 'point', () => {
-            map.setPaintProperty('point', 'circle-color', '#3bb2d0');
+            map.setPaintProperty('point', 'circle-color', '#ff8a80');
             canvas.style.cursor = 'move';
         });
 
         map.on('mouseleave', 'point', () => {
-            map.setPaintProperty('point', 'circle-color', '#3887be');
+            map.setPaintProperty('point', 'circle-color', '#e63946');
             canvas.style.cursor = '';
         });
 
